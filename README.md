@@ -1,13 +1,13 @@
-# lume-designs
+# canja-designs
 
-Throwaway designs that guide the pages of lume's apps. Nothing here is part of a product: no app
+Throwaway designs that guide the pages of Canja's apps. Nothing here is part of a product: no app
 imports it, and it is never tested, deployed or released. It is published only as a private page, to
 review the designs.
 
 | Folder | Holds |
 |---|---|
 | `src/console/` | Console's pages, their text in both languages, and their fake data |
-| `src/cellar/` | lume-cellar's pages and their text, on Console's fake wines |
+| `src/cellar/` | canja-cellar's pages and their text, on Console's fake wines |
 | `src/viewer/` | The page that shows each page in each state, language and size |
 | `src/components/ui/` | shadcn/ui's components, as shadcn adds them |
 
@@ -34,7 +34,7 @@ wait, so that pull request can install it.
   the pages import its `tokens.css`, the emails its TypeScript module. No raw colours, sizes or
   one-off styles, and no branding: branding later changes the tokens' values only.
 - Every page in each of its states, in Portuguese and English: Console's at laptop and tablet widths,
-  lume-cellar's at phone and desktop widths.
+  canja-cellar's at phone and desktop widths.
 - It guides a page until it's built; the page's doc, in its app's repo, links to it.
 - The app's code is never copied from it: it is built from the page's doc and the app's own components. The design
   only shows what it should look like.

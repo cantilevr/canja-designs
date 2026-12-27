@@ -15,8 +15,8 @@ const frames: Record<Device, { w: number; h: number; label: string; touch: boole
 }
 const apps: Record<App, { name: string; devices: Device[] }> = {
   console: { name: 'Console', devices: ['laptop', 'tablet'] },
-  cellar: { name: 'lume-cellar', devices: ['phone', 'desktop'] },
-  site: { name: 'lume-site', devices: ['phone', 'desktop'] },
+  cellar: { name: 'canja-cellar', devices: ['phone', 'desktop'] },
+  site: { name: 'canja-site', devices: ['phone', 'desktop'] },
 }
 
 function read<T extends string>(key: string, fallback: T, allowed: T[]): T {
@@ -96,14 +96,14 @@ export function Viewer() {
       <div className="flex min-h-full flex-col gap-5 px-[max(16px,env(safe-area-inset-left,0px))] py-6">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">lume-designs · {apps[app].name} · throwaway</p>
+            <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">canja-designs · {apps[app].name} · throwaway</p>
             <h1 className="text-xl font-semibold tracking-tight">{apps[app].name}</h1>
           </div>
           <div className="flex flex-wrap gap-3">
             <ToggleGroup type="single" variant="outline" value={app} onValueChange={(v) => v && (location.hash = firstOf(v as App))}>
               <ToggleGroupItem value="console">Console</ToggleGroupItem>
-              <ToggleGroupItem value="cellar">lume-cellar</ToggleGroupItem>
-              <ToggleGroupItem value="site">lume-site</ToggleGroupItem>
+              <ToggleGroupItem value="cellar">canja-cellar</ToggleGroupItem>
+              <ToggleGroupItem value="site">canja-site</ToggleGroupItem>
             </ToggleGroup>
             <ToggleGroup type="single" variant="outline" value={lang} onValueChange={(v) => v && (setLang(v as Lang), write('lang', v))}>
               <ToggleGroupItem value="pt">Português</ToggleGroupItem>
