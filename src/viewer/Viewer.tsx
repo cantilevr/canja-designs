@@ -1,3 +1,4 @@
+import { size } from '@cantilevr/canja-tokens'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -61,7 +62,10 @@ export function Viewer() {
     return () => removeEventListener('hashchange', onHash)
   }, [])
   useEffect(() => {
-    document.documentElement.dataset.pointer = frames[device].touch ? 'touch' : 'mouse'
+    const { touch } = frames[device]
+    document.documentElement.dataset.pointer = touch ? 'touch' : 'mouse'
+    // The tokens' height follows the device the page is viewed on; a design's follows its frame.
+    document.documentElement.style.setProperty('--control-height', touch ? size.controlTouch : size.control)
     document.documentElement.lang = lang
   }, [device, lang])
   useLayoutEffect(() => {
